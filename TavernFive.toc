@@ -1,0 +1,20 @@
+## Interface: 16001, 120100, 50504, 38002, 20506, 11509, 40402, 30405
+## Title: |cffB6415ETavern Five|r
+## IconTexture: Interface\Buttons\UI-GroupLoot-Dice-Up
+## Category-enUS: Games
+## Notes: The popular dice game for World of Warcraft
+## Author: Angry Goose Scripting
+## Version: 0.1
+## SavedVariables: TavernFiveDB
+
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
+
+Locale\enUS.lua
+TavernFive.lua
+UI_Comm.lua
+TavernFive.xml
+Lobby.lua
+Lobby.xml

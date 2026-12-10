@@ -1,0 +1,163 @@
+<Ui>
+     <Button name="TavernFiveLobbyRowTemplate" virtual="true">
+          <Size x="304" y="20"/>
+          <Layers>
+               <Layer level="BACKGROUND">
+                    <Texture name="$parentStripe" setAllPoints="true">
+                         <Color r="1" g="1" b="1" a="0.04"/>
+                    </Texture>
+                    <Texture name="$parentSelected" setAllPoints="true" hidden="true">
+                         <Color r="1" g="0.82" b="0" a="0.22"/>
+                    </Texture>
+               </Layer>
+               <Layer level="ARTWORK">
+                    <FontString name="$parentHost" inherits="GameFontHighlightSmall" justifyH="LEFT">
+                         <Anchors><Anchor point="LEFT" x="8" y="0"/></Anchors>
+                         <Size x="155" y="16"/>
+                    </FontString>
+                    <FontString name="$parentPlayers" inherits="GameFontNormalSmall" justifyH="CENTER">
+                         <Anchors><Anchor point="LEFT" relativeTo="$parentHost" relativePoint="RIGHT" x="4" y="0"/></Anchors>
+                         <Size x="68" y="16"/>
+                    </FontString>
+                    <FontString name="$parentStatus" inherits="GameFontGreenSmall" justifyH="RIGHT">
+                         <Anchors><Anchor point="RIGHT" x="-8" y="0"/></Anchors>
+                         <Size x="62" y="16"/>
+                    </FontString>
+               </Layer>
+          </Layers>
+          <HighlightTexture file="Interface\QuestFrame\UI-QuestTitleHighlight" alphaMode="ADD"/>
+          <Scripts>
+               <OnClick>
+                    TavernFive:SelectLobbyRow( self:GetID() );
+               </OnClick>
+          </Scripts>
+     </Button>
+
+     <Frame name="TavernFiveLobbyFrame" parent="UIParent" inherits="PortraitFrameTemplate" movable="true" enableMouse="true" hidden="true">
+          <Size x="340" y="454"/>
+          <Anchors><Anchor point="CENTER"/></Anchors>
+          <Layers>
+               <Layer level="ARTWORK">
+                    <FontString name="$parentStatus" inherits="GameFontHighlightSmall" text="Not Connected">
+                         <Anchors><Anchor point="TOP" x="18" y="-34"/></Anchors>
+                    </FontString>
+                    <FontString name="$parentSubTitle" inherits="GameFontNormalSmall" text="Available games">
+                         <Anchors><Anchor point="TOPLEFT" x="16" y="-56"/></Anchors>
+                    </FontString>
+                    <FontString name="$parentFoundText" inherits="GameFontDisableSmall" text="0 game(s) found">
+                         <Anchors><Anchor point="TOPRIGHT" x="-16" y="-56"/></Anchors>
+                    </FontString>
+               </Layer>
+          </Layers>
+          <Frames>
+               <Frame name="TavernFiveLobbyListInset" inherits="InsetFrameTemplate">
+                    <Size x="318" y="148"/>
+                    <Anchors><Anchor point="TOP" x="0" y="-72"/></Anchors>
+                    <Layers>
+                         <Layer level="ARTWORK">
+                              <FontString name="$parentColHost" inherits="GameFontNormalSmall" text="Host" justifyH="LEFT">
+                                   <Anchors><Anchor point="TOPLEFT" x="12" y="-8"/></Anchors>
+                              </FontString>
+                              <FontString name="$parentColPlayers" inherits="GameFontNormalSmall" text="Players" justifyH="CENTER">
+                                   <Anchors><Anchor point="TOPLEFT" x="170" y="-8"/></Anchors>
+                              </FontString>
+                              <FontString name="$parentColStatus" inherits="GameFontNormalSmall" text="Status" justifyH="RIGHT">
+                                   <Anchors><Anchor point="TOPRIGHT" x="-14" y="-8"/></Anchors>
+                              </FontString>
+                              <Texture name="$parentHeaderLine">
+                                   <Size y="1"/>
+                                   <Anchors>
+                                        <Anchor point="TOPLEFT" x="6" y="-23"/>
+                                        <Anchor point="TOPRIGHT" x="-6" y="-23"/>
+                                   </Anchors>
+                                   <Color r="0.6" g="0.5" b="0.2" a="0.6"/>
+                              </Texture>
+                         </Layer>
+                    </Layers>
+               </Frame>
+
+               <Frame name="TavernFiveLobbyPlayersInset" inherits="InsetFrameTemplate">
+                    <Size x="318" y="96"/>
+                    <Anchors><Anchor point="TOP" relativeTo="TavernFiveLobbyListInset" relativePoint="BOTTOM" x="0" y="-8"/></Anchors>
+                    <Layers>
+                         <Layer level="ARTWORK">
+                              <FontString name="$parentHeader" inherits="GameFontNormalSmall" text="Connected Players (0/4)" justifyH="LEFT">
+                                   <Anchors><Anchor point="TOPLEFT" x="12" y="-8"/></Anchors>
+                              </FontString>
+                              <FontString name="$parentSlot1" inherits="GameFontHighlightSmall" text="-" justifyH="LEFT">
+                                   <Anchors><Anchor point="TOPLEFT" x="16" y="-26"/></Anchors>
+                              </FontString>
+                              <FontString name="$parentSlot2" inherits="GameFontHighlightSmall" text="-" justifyH="LEFT">
+                                   <Anchors><Anchor point="TOPLEFT" x="16" y="-42"/></Anchors>
+                              </FontString>
+                              <FontString name="$parentSlot3" inherits="GameFontHighlightSmall" text="-" justifyH="LEFT">
+                                   <Anchors><Anchor point="TOPLEFT" x="16" y="-58"/></Anchors>
+                              </FontString>
+                              <FontString name="$parentSlot4" inherits="GameFontHighlightSmall" text="-" justifyH="LEFT">
+                                   <Anchors><Anchor point="TOPLEFT" x="16" y="-74"/></Anchors>
+                              </FontString>
+                         </Layer>
+                    </Layers>
+               </Frame>
+
+               <FontString name="$parentDirectLabel" inherits="GameFontNormalSmall" text="Host name / Invite player">
+                    <Anchors><Anchor point="TOPLEFT" relativeTo="TavernFiveLobbyPlayersInset" relativePoint="BOTTOMLEFT" x="4" y="-8"/></Anchors>
+               </FontString>
+               <EditBox name="TavernFiveLobbyHostInput" inherits="InputBoxTemplate" autoFocus="false">
+                    <Size x="222" y="22"/>
+                    <Anchors><Anchor point="TOPLEFT" relativeTo="TavernFiveLobbyPlayersInset" relativePoint="BOTTOMLEFT" x="8" y="-24"/></Anchors>
+               </EditBox>
+               <Button name="TavernFiveLobbyInviteBtn" inherits="UIPanelButtonTemplate" text="Invite">
+                    <Size x="82" y="22"/>
+                    <Anchors><Anchor point="LEFT" relativeTo="TavernFiveLobbyHostInput" relativePoint="RIGHT" x="6" y="0"/></Anchors>
+                    <Scripts><OnClick>TavernFive:LobbyInviteClick();</OnClick></Scripts>
+               </Button>
+
+               <Button name="TavernFiveLobbySoloBtn" inherits="UIPanelButtonTemplate" text="Solo Game">
+                    <Size x="74" y="24"/>
+                    <Anchors><Anchor point="BOTTOMLEFT" x="14" y="42"/></Anchors>
+                    <Scripts><OnClick>TavernFive:LobbySoloClick();</OnClick></Scripts>
+               </Button>
+               <Button name="TavernFiveLobbyHostBtn" inherits="UIPanelButtonTemplate" text="Host Game">
+                    <Size x="76" y="24"/>
+                    <Anchors><Anchor point="LEFT" relativeTo="TavernFiveLobbySoloBtn" relativePoint="RIGHT" x="4" y="0"/></Anchors>
+                    <Scripts><OnClick>TavernFive:LobbyHostClick();</OnClick></Scripts>
+               </Button>
+               <Button name="TavernFiveLobbyJoinBtn" inherits="UIPanelButtonTemplate" text="Join Game">
+                    <Size x="76" y="24"/>
+                    <Anchors><Anchor point="LEFT" relativeTo="TavernFiveLobbyHostBtn" relativePoint="RIGHT" x="4" y="0"/></Anchors>
+                    <Scripts><OnClick>TavernFive:LobbyJoinClick();</OnClick></Scripts>
+               </Button>
+               <Button name="TavernFiveLobbyRefreshBtn" inherits="UIPanelButtonTemplate" text="Refresh">
+                    <Size x="68" y="24"/>
+                    <Anchors><Anchor point="LEFT" relativeTo="TavernFiveLobbyJoinBtn" relativePoint="RIGHT" x="4" y="0"/></Anchors>
+                    <Scripts><OnClick>TavernFive:RefreshLobby();</OnClick></Scripts>
+               </Button>
+
+               <Button name="TavernFiveLobbyStartBtn" inherits="UIPanelButtonTemplate" text="Start Game">
+                    <Size x="150" y="24"/>
+                    <Anchors><Anchor point="BOTTOMLEFT" x="14" y="12"/></Anchors>
+                    <Scripts><OnClick>TavernFive:Cmd( "start" );</OnClick></Scripts>
+               </Button>
+               <Button name="TavernFiveLobbyLeaveBtn" inherits="UIPanelButtonTemplate" text="Disconnect">
+                    <Size x="150" y="24"/>
+                    <Anchors><Anchor point="LEFT" relativeTo="TavernFiveLobbyStartBtn" relativePoint="RIGHT" x="6" y="0"/></Anchors>
+                    <Scripts><OnClick>TavernFive:Cmd( "exit" );</OnClick></Scripts>
+               </Button>
+          </Frames>
+          <Scripts>
+               <OnLoad>
+                    self:RegisterForDrag( "LeftButton" );
+               </OnLoad>
+               <OnDragStart>self:StartMoving();</OnDragStart>
+               <OnDragStop>self:StopMovingOrSizing();</OnDragStop>
+               <OnShow>
+                    TavernFive:RefreshLobby();
+                    TavernFive.PlaySound( 839, "Master" );
+               </OnShow>
+               <OnHide>
+                    TavernFive.PlaySound( 840, "Master" );
+               </OnHide>           
+          </Scripts>
+     </Frame>
+</Ui>

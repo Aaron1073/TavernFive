@@ -1,0 +1,191 @@
+<Ui>
+     <Button name="TavernFiveDiceTemplate" virtual="true">
+          <Size x="44" y="44"/>
+          <Layers>
+               <Layer level="ARTWORK">
+                    <Texture name="$parentFace" file="Interface\AddOns\TavernFive\Textures\DiceAtlas" setAllPoints="true"/>
+               </Layer>
+               <Layer level="OVERLAY">
+                    <Texture name="$parentHoldBorder" file="Interface\AddOns\TavernFive\Textures\DiceAtlas" setAllPoints="true" hidden="true"/>
+                    <Texture name="$parentHeldBg" hidden="true">
+                         <Size x="38" y="13"/>
+                         <Anchors><Anchor point="BOTTOM" x="0" y="2"/></Anchors>
+                         <Color r="0.08" g="0.06" b="0.02" a="0.88"/>
+                    </Texture>
+                    <FontString name="$parentHeldText" inherits="GameFontNormalSmall" text="HELD" hidden="true">
+                         <Anchors><Anchor point="CENTER" relativeTo="$parentHeldBg" x="0" y="0"/></Anchors>
+                    </FontString>
+               </Layer>
+          </Layers>
+          <Animations>
+               <AnimationGroup name="$parentRollAnim" setToFinalAlpha="false">
+                    <Rotation degrees="-14" duration="0.10" order="1"/>
+                    <Rotation degrees="28" duration="0.18" order="2"/>
+                    <Rotation degrees="-14" duration="0.12" order="3"/>
+                    <Scale scaleX="1.14" scaleY="1.14" duration="0.18" order="1"/>
+                    <Scale scaleX="0.88" scaleY="0.88" duration="0.22" order="2"/>
+               </AnimationGroup>
+          </Animations>
+          <Scripts>
+               <OnClick>
+                    TavernFive:OnDiceClick( self:GetID() );
+               </OnClick>
+          </Scripts>
+     </Button>
+
+     <Button name="TavernFiveRowTemplate" virtual="true">
+          <Size x="278" y="20"/>
+          <Layers>
+               <Layer level="BACKGROUND">
+                    <Texture name="$parentStripe" setAllPoints="true">
+                         <Color r="1" g="1" b="1" a="0.04"/>
+                    </Texture>
+               </Layer>
+               <Layer level="ARTWORK">
+                    <FontString name="$parentLabel" inherits="GameFontNormalSmall" justifyH="LEFT">
+                         <Anchors><Anchor point="LEFT" x="8" y="0"/></Anchors>
+                    </FontString>
+                    <FontString name="$parentHint" inherits="GameFontDisableSmall" justifyH="CENTER">
+                         <Anchors><Anchor point="CENTER" x="20" y="0"/></Anchors>
+                    </FontString>
+                    <FontString name="$parentScore" inherits="GameFontHighlightSmall" justifyH="RIGHT">
+                         <Anchors><Anchor point="RIGHT" x="-8" y="0"/></Anchors>
+                    </FontString>
+               </Layer>
+          </Layers>
+          <HighlightTexture file="Interface\QuestFrame\UI-QuestTitleHighlight" alphaMode="ADD"/>
+          <Scripts>
+               <OnClick>
+                    TavernFive:OnRowClick( self:GetID() );
+               </OnClick>
+          </Scripts>
+     </Button>
+
+     <Frame name="TavernFiveSummaryTemplate" virtual="true">
+          <Size x="278" y="20"/>
+          <Layers>
+               <Layer level="BACKGROUND">
+                    <Texture name="$parentBg" setAllPoints="true">
+                         <Color r="0.15" g="0.12" b="0.05" a="0.45"/>
+                    </Texture>
+                    <Texture name="$parentTopLine">
+                         <Size y="1"/>
+                         <Anchors>
+                              <Anchor point="TOPLEFT"/>
+                              <Anchor point="TOPRIGHT"/>
+                         </Anchors>
+                         <Color r="0.65" g="0.55" b="0.25" a="0.6"/>
+                    </Texture>
+               </Layer>
+               <Layer level="ARTWORK">
+                    <FontString name="$parentLabel" inherits="GameFontNormalSmall" justifyH="LEFT">
+                         <Anchors><Anchor point="LEFT" x="8" y="0"/></Anchors>
+                    </FontString>
+                    <FontString name="$parentScore" inherits="GameFontHighlight" justifyH="RIGHT">
+                         <Anchors><Anchor point="RIGHT" x="-8" y="0"/></Anchors>
+                    </FontString>
+               </Layer>
+          </Layers>
+     </Frame>
+
+     <Frame name="TavernFive_core" parent="UIParent" inherits="PortraitFrameTemplate" movable="true" enableMouse="true" hidden="true">
+          <Size x="306" y="568"/>
+          <Anchors><Anchor point="CENTER"/></Anchors>
+          <Layers>
+               <Layer level="ARTWORK">
+                    <FontString name="$parentStatus" inherits="GameFontHighlightSmall" text="Round 1 / 13  |  Rolls Left: 3">
+                         <Anchors><Anchor point="TOP" x="18" y="-34"/></Anchors>
+                    </FontString>
+               </Layer>
+          </Layers>
+          <Frames>
+               <Button name="$parentHelpBtn" inherits="UIPanelButtonTemplate" text="?" frameStrata="HIGH">
+                    <Size x="22" y="22"/>
+                    <Anchors>
+                         <Anchor point="TOPRIGHT" relativeTo="$parentCloseButton" relativePoint="TOPLEFT" x="-2" y="0"/>
+                    </Anchors>
+                    <Scripts><OnClick>TavernFive:ToggleRulesFrame();</OnClick></Scripts>
+               </Button>
+
+               <Button name="$parentRollBtn" inherits="UIPanelButtonTemplate" text="Roll">
+                    <Size x="128" y="24"/>
+                    <Anchors><Anchor point="TOP" x="18" y="-53"/></Anchors>
+                    <Scripts><OnClick>TavernFive:Cmd( "roll" );</OnClick></Scripts>
+               </Button>
+
+               <Button name="TavernFiveDice1" inherits="TavernFiveDiceTemplate" id="1">
+                    <Anchors><Anchor point="TOPLEFT" x="28" y="-86"/></Anchors>
+               </Button>
+               <Button name="TavernFiveDice2" inherits="TavernFiveDiceTemplate" id="2">
+                    <Anchors><Anchor point="LEFT" relativeTo="TavernFiveDice1" relativePoint="RIGHT" x="8" y="0"/></Anchors>
+               </Button>
+               <Button name="TavernFiveDice3" inherits="TavernFiveDiceTemplate" id="3">
+                    <Anchors><Anchor point="LEFT" relativeTo="TavernFiveDice2" relativePoint="RIGHT" x="8" y="0"/></Anchors>
+               </Button>
+               <Button name="TavernFiveDice4" inherits="TavernFiveDiceTemplate" id="4">
+                    <Anchors><Anchor point="LEFT" relativeTo="TavernFiveDice3" relativePoint="RIGHT" x="8" y="0"/></Anchors>
+               </Button>
+               <Button name="TavernFiveDice5" inherits="TavernFiveDiceTemplate" id="5">
+                    <Anchors><Anchor point="LEFT" relativeTo="TavernFiveDice4" relativePoint="RIGHT" x="8" y="0"/></Anchors>
+               </Button>
+
+               <Frame name="TavernFiveScoreContainer" inherits="InsetFrameTemplate">
+                    <Size x="286" y="406"/>
+                    <Anchors><Anchor point="BOTTOM" x="0" y="10"/></Anchors>
+               </Frame>
+          </Frames>
+          <Scripts>
+               <OnLoad>
+                    self:RegisterForDrag( "LeftButton" );
+                    TavernFive:OnLoad( self );
+               </OnLoad>
+               <OnDragStart>self:StartMoving();</OnDragStart>
+               <OnDragStop>self:StopMovingOrSizing();</OnDragStop>
+               <OnEvent>TavernFive:OnEvent( self, event, ... );</OnEvent>
+               <OnShow>
+                    TavernFive.PlaySound( 839, "Master" );
+               </OnShow>
+               <OnHide>
+                    TavernFive.PlaySound( 840, "Master" );
+                    if ( TavernFiveHelpFrame ) then
+                         TavernFiveHelpFrame:Hide();
+                    end
+                    TavernFive:OnGameCardHide();
+               </OnHide>
+          </Scripts>
+     </Frame>
+
+     <Frame name="TavernFiveHelpFrame" parent="UIParent" inherits="BackdropTemplate" movable="true" enableMouse="true" frameStrata="DIALOG" hidden="true">
+          <Size x="310" y="340"/>
+          <Anchors><Anchor point="LEFT" relativeTo="TavernFive_core" relativePoint="RIGHT" x="10" y="0"/></Anchors>
+          <Layers>
+               <Layer level="ARTWORK">
+                    <FontString name="$parentTitle" inherits="GameFontNormalLarge" text="Tavern Five Rules">
+                         <Anchors><Anchor point="TOP" y="-14"/></Anchors>
+                    </FontString>
+                    <FontString name="$parentBody" inherits="GameFontHighlightSmall" justifyH="LEFT" justifyV="TOP">
+                         <Size x="276" y="280"/>
+                         <Anchors><Anchor point="TOPLEFT" x="16" y="-42"/></Anchors>
+                    </FontString>
+               </Layer>
+          </Layers>
+          <Frames>
+               <Button name="$parentCloseBtn" inherits="UIPanelCloseButton">
+                    <Anchors><Anchor point="TOPRIGHT" x="-2" y="-2"/></Anchors>
+               </Button>
+          </Frames>
+          <Scripts>
+               <OnLoad>
+                    self:RegisterForDrag( "LeftButton" );
+                    self:SetBackdrop( {
+                         bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
+                         edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
+                         tile = true, tileSize = 16, edgeSize = 16,
+                         insets = { left = 4, right = 4, top = 4, bottom = 4 }
+                    } );
+               </OnLoad>
+               <OnDragStart>self:StartMoving();</OnDragStart>
+               <OnDragStop>self:StopMovingOrSizing();</OnDragStop>
+          </Scripts>
+     </Frame>
+</Ui>
