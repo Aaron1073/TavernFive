@@ -100,32 +100,71 @@ L[ "TAVERNFIVE_JOKER_RULE" ] = "Wildcard rule: select the matching upper categor
 L[ "TAVERNFIVE_GAME_CLOSED" ] = "The host closed the game session.";
 
 L[ "TAVERNFIVE_HELP" ] = {
-     [ 1 ] = "/tfive - toggles the Tavern Five game board.",
-     [ 2 ] = "/tfive lobby - opens the multiplayer lobby.",
-     [ 3 ] = "/tfive solo - starts a solo game immediately.",
-     [ 4 ] = "/tfive new - hosts a new multiplayer game.",
-     [ 5 ] = "/tfive invite <player> - invites a player to your hosted game.",
-     [ 6 ] = "/tfive accept - accepts a pending game invite.",
-     [ 7 ] = "/tfive start - starts the game (host only).",
-     [ 8 ] = "/tfive roll - rolls all unheld dice.",
-     [ 9 ] = "/tfive store <1-5> - toggles holding dice 1 through 5.",
-     [ 10 ] = "/tfive take <category> - scores your current roll in a category.",
-     [ 11 ] = "/tfive exit - leaves or closes the current game."
+     [ 1 ] = "Use /tfive or /tf <command> to interact witht he addon.",
+     [ 2 ] = "/tfive - toggles the Tavern Five game board.",
+     [ 3 ] = "/tfive lobby - opens the multiplayer lobby.",
+     [ 4 ] = "/tfive solo - starts a solo game immediately.",
+     [ 5 ] = "/tfive new - hosts a new multiplayer game.",
+     [ 6 ] = "/tfive invite <player> - invites a player to your hosted game.",
+     [ 7 ] = "/tfive accept - accepts a pending game invite.",
+     [ 8 ] = "/tfive start - starts the game (host only).",
+     [ 9 ] = "/tfive roll - rolls all unheld dice.",
+     [ 10 ] = "/tfive store <1-5> - toggles holding dice 1 through 5.",
+     [ 11 ] = "/tfive take <category> - scores your current roll in a category.",
+     [ 12 ] = "/tfive exit - leaves or closes the current game."
 };
 
-L[ "TAVERNFIVE_HELP_RULES" ] = table.concat( {
-     "|cffFFD100Turn Flow|r",
-     "Roll up to 3 times per round. Click dice after Roll 1 to hold or release them, then click any open scorecard row to score.",
-     "",
-     "|cffFFD100Upper Section Bonus|r",
-     "Score 63 or more across Aces through Sixes to earn a +35 point bonus.",
-     "",
-     "|cffFFD100Lower Section|r",
-     "3 / 4 of a Kind: Total of all 5 dice.",
-     "Full House: 25 pts  |  Small Straight: 30 pts",
-     "Large Straight: 40 pts  |  Five of a Kind: 50 pts",
-     "Chance: Total of all 5 dice.",
-     "",
-     "|cffFFD100Five of a Kind Bonus & Wildcard Rule|r",
-     "Each extra Five of a Kind after scoring 50 adds +100 bonus points. You must score it in the matching Upper box if open, or any open Lower box (Full House = 25, Straights = 30/40) if filled."
-}, "\n" );
+L[ "TAVERNFIVE_HELP_RULES" ] = [[
+|cffFFD100Turn Flow|r
+
+     Roll up to 3 times per round. Click dice after Roll
+     1 to hold or release them, then click any open
+     scorecard row to score.
+
+|cffFFD100Upper Section Bonus|r
+
+     Score 63 or more across Aces through Sixes to
+     earn a +35 point bonus.
+
+|cffFFD100Lower Section|r
+
+     3 / 4 of a Kind: Total of all 5 dice.
+     Full House: 25 pts
+     Small Straight: 30 pts
+     Large Straight: 40 pts
+     Five of a Kind: 50 pts
+     Chance: Total of all 5 dice.
+
+|cffFFD100Five of a Kind Bonus & Wildcard Rule|r
+
+     Each extra Five of a Kind after scoring 50 adds
+     +100 bonus points. You must score it in the
+     matching Upper box if open, or any open Lower 
+     box (Full House = 25, Straights = 30/40) if filled.
+]];
+
+L[ "TAVERNFIVE_HELP_TITLE" ] = "Tavern Five";
+L[ "TAVERNFIVE_HELP_RULES_BTN" ] = "Game Rules";
+L[ "TAVERNFIVE_HELP_ABOUT_BTN" ] = "About";
+L[ "TAVERNFIVE_HELP_VERSION" ] = "Version %s";
+
+L[ "TAVERNFIVE_HELP_ABOUT" ] = [[
+|cffFFD100GitHub|r
+
+     github.com/Aaron1073/TavernFive
+
+|cffFFD100CurseForge|r
+
+     curseforge.com/wow/addons/tavern-five
+
+|cffFFD100License|r
+
+     CC BY-NC-SA 4.0 International
+
+|cffFFD100Embedded Libraries|r
+
+     LibStub
+     CallbackHandler-1.0
+     LibDataBroker-1.1
+     LibDBIcon-1.0
+]];

@@ -1,6 +1,7 @@
 local LOBBY_CHANNEL = "TavernFiveLobby";
 local STALE_SECONDS = 35;
 local ADVERTISE_INTERVAL = 15;
+local REFRESH_INTERVAL = 15;
 local MAX_LOBBY_ROWS = 5;
 
 local discoveredGames = {};
@@ -51,7 +52,6 @@ function TavernFive:InitLobby()
      TavernFiveLobbyListInsetColStatus:SetText( L.COL_STATUS );
      TavernFiveLobbyHostBtn:SetText( L.BTN_HOST );
      TavernFiveLobbyJoinBtn:SetText( L.BTN_JOIN );
-     TavernFiveLobbyRefreshBtn:SetText( L.BTN_REFRESH );
 
      for i = 1, MAX_LOBBY_ROWS do
           local row = CreateFrame( "Button", "TavernFiveLobbyRow" .. i, TavernFiveLobbyListInset, "TavernFiveLobbyRowTemplate", i );
@@ -61,13 +61,23 @@ function TavernFive:InitLobby()
 
      if ( SupportsCustomAddonChannels() ) then
           C_Timer.After( 2, function()
-                                 JoinTemporaryChannel( LOBBY_CHANNEL );
-                            end );
+               JoinTemporaryChannel( LOBBY_CHANNEL );
+          end
+     );
      end
 
      C_Timer.NewTicker( 5, function()
-                                TavernFive:PruneStaleGames();
-                           end );
+               TavernFive:PruneStaleGames();
+          end
+     );
+
+     C_Timer.NewTicker( REFRESH_INTERVAL, function()
+               if ( TavernFiveLobbyFrame:IsVisible() ) then
+                    TavernFive:RefreshLobby();
+               end
+          end
+     );
+
      self:UpdateConnectionUI();
 end
 
@@ -151,14 +161,15 @@ function TavernFive:BroadcastLobbyStatus()
 
      if ( not advertiseTicker ) then
           advertiseTicker = C_Timer.NewTicker( ADVERTISE_INTERVAL, function()
-                                                                      local s = TavernFive:GetGameState();
-                                                                      if ( s.isHost and not s.isSolo and not s.started ) then
-                                                                           TavernFive:BroadcastLobbyStatus();
-                                                                      elseif ( advertiseTicker ) then
-                                                                           advertiseTicker:Cancel();
-                                                                           advertiseTicker = nil;
-                                                                      end
-                                                                 end );
+                    local s = TavernFive:GetGameState();
+                    if ( s.isHost and not s.isSolo and not s.started ) then
+                         TavernFive:BroadcastLobbyStatus();
+                    elseif ( advertiseTicker ) then
+                         advertiseTicker:Cancel();
+                         advertiseTicker = nil;
+                    end
+               end
+          );
      end
 end
 function TavernFive:BroadcastLobbyClose()

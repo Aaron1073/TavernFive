@@ -1,6 +1,6 @@
 <Ui>
      <Button name="TavernFiveLobbyRowTemplate" virtual="true">
-          <Size x="304" y="20"/>
+          <Size x="358" y="20"/>
           <Layers>
                <Layer level="BACKGROUND">
                     <Texture name="$parentStripe" setAllPoints="true">
@@ -34,7 +34,7 @@
      </Button>
 
      <Frame name="TavernFiveLobbyFrame" parent="UIParent" inherits="PortraitFrameTemplate" movable="true" enableMouse="true" hidden="true">
-          <Size x="340" y="454"/>
+          <Size x="380" y="480"/>
           <Anchors><Anchor point="CENTER"/></Anchors>
           <Layers>
                <Layer level="ARTWORK">
@@ -42,17 +42,26 @@
                          <Anchors><Anchor point="TOP" x="18" y="-34"/></Anchors>
                     </FontString>
                     <FontString name="$parentSubTitle" inherits="GameFontNormalSmall" text="Available games">
-                         <Anchors><Anchor point="TOPLEFT" x="16" y="-56"/></Anchors>
+                         <Anchors><Anchor point="TOPLEFT" x="16" y="-66"/></Anchors>
                     </FontString>
                     <FontString name="$parentFoundText" inherits="GameFontDisableSmall" text="0 game(s) found">
-                         <Anchors><Anchor point="TOPRIGHT" x="-16" y="-56"/></Anchors>
+                         <Anchors><Anchor point="TOPRIGHT" x="-16" y="-66"/></Anchors>
                     </FontString>
                </Layer>
           </Layers>
           <Frames>
+               <Button name="$parentHelpBtn" inherits="UIPanelButtonTemplate" text="?" frameStrata="HIGH">
+                    <Size x="22" y="22"/>
+                    <Anchors>
+                         <Anchor point="TOPRIGHT" relativeTo="$parentCloseButton" relativePoint="TOPLEFT" x="1" y="-3"/>
+                    </Anchors>
+                    <Scripts>
+                         <OnClick>TavernFive:ToggleRulesFrame();</OnClick>
+                    </Scripts>
+               </Button>       
                <Frame name="TavernFiveLobbyListInset" inherits="InsetFrameTemplate">
-                    <Size x="318" y="148"/>
-                    <Anchors><Anchor point="TOP" x="0" y="-72"/></Anchors>
+                    <Size x="372" y="164"/>
+                    <Anchors><Anchor point="TOP" x="0" y="-82"/></Anchors>
                     <Layers>
                          <Layer level="ARTWORK">
                               <FontString name="$parentColHost" inherits="GameFontNormalSmall" text="Host" justifyH="LEFT">
@@ -77,7 +86,7 @@
                </Frame>
 
                <Frame name="TavernFiveLobbyPlayersInset" inherits="InsetFrameTemplate">
-                    <Size x="318" y="96"/>
+                    <Size x="372" y="96"/>
                     <Anchors><Anchor point="TOP" relativeTo="TavernFiveLobbyListInset" relativePoint="BOTTOM" x="0" y="-8"/></Anchors>
                     <Layers>
                          <Layer level="ARTWORK">
@@ -104,45 +113,58 @@
                     <Anchors><Anchor point="TOPLEFT" relativeTo="TavernFiveLobbyPlayersInset" relativePoint="BOTTOMLEFT" x="4" y="-8"/></Anchors>
                </FontString>
                <EditBox name="TavernFiveLobbyHostInput" inherits="InputBoxTemplate" autoFocus="false">
-                    <Size x="222" y="22"/>
-                    <Anchors><Anchor point="TOPLEFT" relativeTo="TavernFiveLobbyPlayersInset" relativePoint="BOTTOMLEFT" x="8" y="-24"/></Anchors>
+                    <Size x="262" y="24"/>
+                    <Anchors><Anchor point="TOPLEFT" relativeTo="TavernFiveLobbyPlayersInset" relativePoint="BOTTOMLEFT" x="14" y="-24"/></Anchors>
                </EditBox>
                <Button name="TavernFiveLobbyInviteBtn" inherits="UIPanelButtonTemplate" text="Invite">
-                    <Size x="82" y="22"/>
+                    <Size x="82" y="24"/>
                     <Anchors><Anchor point="LEFT" relativeTo="TavernFiveLobbyHostInput" relativePoint="RIGHT" x="6" y="0"/></Anchors>
                     <Scripts><OnClick>TavernFive:LobbyInviteClick();</OnClick></Scripts>
                </Button>
 
                <Button name="TavernFiveLobbySoloBtn" inherits="UIPanelButtonTemplate" text="Solo Game">
-                    <Size x="74" y="24"/>
+                    <Size x="112" y="24"/>
                     <Anchors><Anchor point="BOTTOMLEFT" x="14" y="42"/></Anchors>
                     <Scripts><OnClick>TavernFive:LobbySoloClick();</OnClick></Scripts>
                </Button>
                <Button name="TavernFiveLobbyHostBtn" inherits="UIPanelButtonTemplate" text="Host Game">
-                    <Size x="76" y="24"/>
-                    <Anchors><Anchor point="LEFT" relativeTo="TavernFiveLobbySoloBtn" relativePoint="RIGHT" x="4" y="0"/></Anchors>
+                    <Size x="112" y="24"/>
+                    <Anchors><Anchor point="LEFT" relativeTo="TavernFiveLobbySoloBtn" relativePoint="RIGHT" x="8" y="0"/></Anchors>
                     <Scripts><OnClick>TavernFive:LobbyHostClick();</OnClick></Scripts>
                </Button>
                <Button name="TavernFiveLobbyJoinBtn" inherits="UIPanelButtonTemplate" text="Join Game">
-                    <Size x="76" y="24"/>
-                    <Anchors><Anchor point="LEFT" relativeTo="TavernFiveLobbyHostBtn" relativePoint="RIGHT" x="4" y="0"/></Anchors>
+                    <Size x="112" y="24"/>
+                    <Anchors><Anchor point="LEFT" relativeTo="TavernFiveLobbyHostBtn" relativePoint="RIGHT" x="8" y="0"/></Anchors>
                     <Scripts><OnClick>TavernFive:LobbyJoinClick();</OnClick></Scripts>
-               </Button>
-               <Button name="TavernFiveLobbyRefreshBtn" inherits="UIPanelButtonTemplate" text="Refresh">
-                    <Size x="68" y="24"/>
-                    <Anchors><Anchor point="LEFT" relativeTo="TavernFiveLobbyJoinBtn" relativePoint="RIGHT" x="4" y="0"/></Anchors>
-                    <Scripts><OnClick>TavernFive:RefreshLobby();</OnClick></Scripts>
                </Button>
 
                <Button name="TavernFiveLobbyStartBtn" inherits="UIPanelButtonTemplate" text="Start Game">
-                    <Size x="150" y="24"/>
+                    <Size x="112" y="24"/>
                     <Anchors><Anchor point="BOTTOMLEFT" x="14" y="12"/></Anchors>
                     <Scripts><OnClick>TavernFive:Cmd( "start" );</OnClick></Scripts>
                </Button>
                <Button name="TavernFiveLobbyLeaveBtn" inherits="UIPanelButtonTemplate" text="Disconnect">
-                    <Size x="150" y="24"/>
-                    <Anchors><Anchor point="LEFT" relativeTo="TavernFiveLobbyStartBtn" relativePoint="RIGHT" x="6" y="0"/></Anchors>
+                    <Size x="112" y="24"/>
+                    <Anchors><Anchor point="LEFT" relativeTo="TavernFiveLobbyStartBtn" relativePoint="RIGHT" x="8" y="0"/></Anchors>
                     <Scripts><OnClick>TavernFive:Cmd( "exit" );</OnClick></Scripts>
+               </Button>
+               <Button name="TavernFiveLobbyLeaderboardBtn" inherits="UIPanelButtonTemplate" text="Leaderboard">
+                    <Size x="112" y="24"/>
+                    <Anchors><Anchor point="LEFT" relativeTo="TavernFiveLobbyLeaveBtn" relativePoint="RIGHT" x="8" y="0"/></Anchors>
+                    <Scripts>
+                         <OnLoad>
+                              self:Disable();
+                              self:SetMotionScriptsWhileDisabled( true );
+                         </OnLoad>
+                         <OnEnter>
+                              GameTooltip:SetOwner( self, "ANCHOR_TOP" );
+                              GameTooltip:SetText( "Coming Soon" );
+                              GameTooltip:Show();
+                         </OnEnter>
+                         <OnLeave>
+                              GameTooltip:Hide();
+                         </OnLeave>
+                    </Scripts>
                </Button>
           </Frames>
           <Scripts>
@@ -157,7 +179,10 @@
                </OnShow>
                <OnHide>
                     TavernFive.PlaySound( 840, "Master" );
-               </OnHide>           
+                    if ( TavernFiveHelpFrame ) then
+                         TavernFiveHelpFrame:Hide();
+                    end
+               </OnHide>
           </Scripts>
      </Frame>
 </Ui>

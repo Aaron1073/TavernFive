@@ -4,7 +4,7 @@
 ## Category-enUS: Games
 ## Notes: The popular dice game for World of Warcraft
 ## Author: Angry Goose Scripting
-## Version: 0.1
+## Version: 0.2
 ## SavedVariables: TavernFiveDB
 
 Libs\LibStub\LibStub.lua

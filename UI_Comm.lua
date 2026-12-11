@@ -61,6 +61,7 @@ function TavernFive:InitUI()
      SafeRegisterPrefix( "tfinvite" );
      SafeRegisterPrefix( "TavernFiveLobby" );
      self:SetupPortraitFrame();
+     self:SetupHelpFrame();
 
      local S = L[ "TAVERNFIVE_SUMMARY" ];
      local layout = {
@@ -108,7 +109,31 @@ function TavernFive:InitUI()
      self:ResetDiceUI();
 end
 
+function TavernFive:ShowGameResults( results, winners )
+     local players = {};
+     local totals = {};
+
+     for i, result in ipairs( results ) do
+          players[ i ] = result.player;
+          totals[ i ] = tostring( result.total );
+     end
+
+     TavernFiveResultsContainerTitle:SetText( "Final Results" );
+     TavernFiveResultsContainerPlayers:SetText( table.concat( players, "\n\n" ) );
+     TavernFiveResultsContainerTotals:SetText( table.concat( totals, "\n\n" ) );
+     TavernFiveResultsContainerWinnerName:SetText( table.concat( winners, ", " ) );
+
+     TavernFive_coreRollBtn:Disable();
+     TavernFiveScoreContainer:Hide();
+     TavernFiveResultsContainer:Show();
+
+     PlaySoundFile( 567478, "Master" );
+end
+
 function TavernFive:ResetScorecardUI()
+     TavernFiveResultsContainer:Hide();
+     TavernFiveScoreContainer:Show();
+
      self.rowValues = {};
      for i = 1, 13 do
           local row = _G[ "TavernFiveRow" .. i ];
@@ -162,7 +187,17 @@ function TavernFive:RecalcTotalsUI()
      TavernFiveSumGrandTotalScore:SetText( upperTotal + lowerTotal );
 end
 
-local ATLAS_PATH = "Interface\\AddOns\\TavernFive\\Textures\\DiceAtlas";
+local ATLAS_PATH = {};
+
+function TavernFive:LoadDice()
+     local atlas = "Interface\\AddOns\\TavernFive\\Textures\\Dice\\DiceAtlas%d.tga"
+     for d = 1, 10 do
+          ATLAS_PATH[ d ] = atlas:format( d );
+     end
+     ATLAS_PATH = ATLAS_PATH[ 2 ];
+end
+
+TavernFive:LoadDice();
 
 function TavernFive:SetDiceAtlasCell( texture, cellIndex )
      if ( not texture ) then return; end
@@ -207,8 +242,19 @@ function TavernFive:OnRowClick( rowIndex )
      self:Cmd( "take " .. label );
 end
 
+function TavernFive:UpdateGameStatus()
+     local state = self:GetGameState();
+
+     if ( state.isSolo ) then
+          TavernFiveGameStatusBarText:SetText( "Playing Solo" );
+     else
+          TavernFiveGameStatusBarText:SetText( ( "Playing with %d players" ):format( state.playerCount ) );
+     end
+end
+
 function TavernFive:UpdateBoardHeader( roundNum, rollsUsed )
      if ( not TavernFive_coreStatus ) then return; end
+     self:UpdateGameStatus();
      local r = roundNum or 1;
      local left = math.max( 0, 3 - ( rollsUsed or 0 ) );
      TavernFive_coreStatus:SetText( ( "Round %d / 13  |  Rolls Left: %d" ):format( r, left ) );
@@ -282,12 +328,127 @@ function TavernFive:ResetDiceUI()
      end
 end
 
+function TavernFive:ShowHelpPage( page )
+     if ( page == "about" ) then
+          TavernFiveHelpFrameRulesContent:Hide();
+          TavernFiveHelpFrameAboutContent:Show();
+
+          PanelTemplates_DeselectTab( TavernFiveHelpFrameRulesBtn );
+          PanelTemplates_SelectTab( TavernFiveHelpFrameAboutBtn );
+     else
+          TavernFiveHelpFrameAboutContent:Hide();
+          TavernFiveHelpFrameRulesContent:Show();
+
+          PanelTemplates_DeselectTab( TavernFiveHelpFrameAboutBtn );
+          PanelTemplates_SelectTab( TavernFiveHelpFrameRulesBtn );
+     end
+end
+
+function TavernFive:SetupHelpFrame()
+     if ( TavernFiveHelpFrame.SetTitle ) then
+          TavernFiveHelpFrame:SetTitle( L[ "TAVERNFIVE_HELP_TITLE" ] );
+     elseif ( TavernFiveHelpFrameTitleText ) then
+          TavernFiveHelpFrameTitleText:SetText( L[ "TAVERNFIVE_HELP_TITLE" ] );
+     end
+
+     TavernFiveHelpFrameRulesBtn:SetText( L[ "TAVERNFIVE_HELP_RULES_BTN" ] );
+     TavernFiveHelpFrameAboutBtn:SetText( L[ "TAVERNFIVE_HELP_ABOUT_BTN" ] );
+
+     local metadata = ( C_AddOns and C_AddOns.GetAddOnMetadata ) or GetAddOnMetadata;
+
+     TavernFiveHelpFrameBody:SetText( L[ "TAVERNFIVE_HELP_RULES" ] );
+
+     TavernFiveHelpFrameAboutContentVersion:SetText( L[ "TAVERNFIVE_HELP_VERSION" ]:format( metadata( "TavernFive", "Version" ) or "" ) );
+     TavernFiveHelpFrameAboutContentAuthor:SetText( metadata( "TavernFive", "Author" ) or "" );
+     TavernFiveHelpFrameAboutContentDetails:SetText( L[ "TAVERNFIVE_HELP_ABOUT" ] );
+
+     if ( TavernFiveHelpFrame.SetPortraitToAsset ) then
+          TavernFiveHelpFrame:SetPortraitToAsset( "Interface\\Buttons\\UI-GroupLoot-Dice-Up" );
+     elseif ( TavernFiveHelpFramePortrait ) then
+          SetPortraitToTexture( TavernFiveHelpFramePortrait, "Interface\\Buttons\\UI-GroupLoot-Dice-Up" );
+     end
+
+     local portrait = TavernFiveHelpFrame.PortraitContainer and TavernFiveHelpFrame.PortraitContainer.portrait or TavernFiveHelpFramePortrait;
+
+     if ( portrait ) then
+          local portraitParent = portrait:GetParent();
+          local portraitMask = portraitParent.CircleMask or TavernFiveHelpFrame.CircleMask;
+
+          if ( portraitMask ) then
+               local portraitBg = portraitParent:CreateTexture( nil, "BACKGROUND" );
+               portraitBg:SetAllPoints( portrait );
+               portraitBg:SetColorTexture( 0, 0, 0, 1 );
+               portraitBg:AddMaskTexture( portraitMask );
+          end
+     end
+
+     TavernFiveHelpFrameRulesBtn:SetScript( "OnClick", function()
+          TavernFive:ShowHelpPage( "rules" );
+     end );
+
+     TavernFiveHelpFrameAboutBtn:SetScript( "OnClick", function()
+          TavernFive:ShowHelpPage( "about" );
+     end );
+end
+
+
 function TavernFive:ToggleRulesFrame()
      if ( not TavernFiveHelpFrame ) then return; end
+
      if ( TavernFiveHelpFrame:IsShown() ) then
           TavernFiveHelpFrame:Hide();
           return;
      end
-     TavernFiveHelpFrameBody:SetText( L[ "TAVERNFIVE_HELP_RULES" ] );
+
+     local anchor = TavernFive_core;
+
+     if ( TavernFiveLobbyFrame:IsShown() ) then
+          anchor = TavernFiveLobbyFrame;
+     end
+
+     TavernFiveHelpFrame:ClearAllPoints();
+     TavernFiveHelpFrame:SetPoint( "TOPLEFT", anchor, "TOPRIGHT", 10, 0 );
+
+     self:ShowHelpPage( "rules" );
      TavernFiveHelpFrame:Show();
 end
+
+function TavernFive:TestGameResults()
+     local uName = TavernFive:GetUnitGiven();
+     local results = {
+          { player = uName, total = 285 },
+          { player = "Player Two", total = 242 },
+          { player = "Player Three", total = 218 },
+          { player = "Player Four", total = 196 }
+     };
+
+     local winners = { uName };
+
+     self:ShowGameCard();
+     self:ShowGameResults( results, winners );
+end
+
+function TavernFive:GetUnitGiven()
+     local firstName, secondName = UnitName( "player" );
+
+     if ( issecretvalue and issecretvalue( firstName ) ) then
+          return firstName;
+     end
+
+     if ( not firstName or firstName == UNKNOWNOBJECT ) then
+          return nil;
+     end
+
+     if ( RegionalUniqueNamesEnabled and RegionalUniqueNamesEnabled() ) then
+          if ( issecretvalue and issecretvalue( secondName ) ) then
+               return firstName;
+          end
+
+          if ( secondName and secondName ~= "" ) then
+               return firstName .. " " .. secondName;
+          end
+     end
+
+     return firstName;
+end
+

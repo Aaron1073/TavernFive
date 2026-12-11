@@ -18,6 +18,7 @@ local gamestarted = false;
 local inviteplayer = nil;
 local isSoloGame = false;
 local joinPending = false;
+local finalResults = {};
 
 local function NormalizeName( rawName )
      if ( not rawName or rawName == "" ) then return nil; end
@@ -81,10 +82,11 @@ end
 function TavernFive:OnLoad( frame )
      frame:RegisterEvent( "ADDON_LOADED" );
      frame:RegisterEvent( "CHAT_MSG_ADDON" );
-     SLASH_TFIVE1 = "/tfive";
+     SLASH_TFIVE1 = "/tf";
+     SLASH_TFIVE2 = "/tfive";
      SlashCmdList[ "TFIVE" ] = function( msg )
-                                     self:Cmd( msg );
-                                end;
+          self:Cmd( msg );
+     end;
      gamestarted = false;
      inviteplayer = nil;
      playerlist[ 0 ] = 0;
@@ -177,6 +179,16 @@ function TavernFive:OnEvent( frame, event, ... )
                     elseif ( temp == "scoreupdate" and sender == yHost ) then
                          for rowIdx, pts in string.gmatch( temp1, "(.+)/(.+)" ) do
                               if ( self.UpdateScoreUI ) then self:UpdateScoreUI( tonumber( rowIdx ), pts ); end
+                         end
+                    elseif ( temp == "result" and sender == yHost and not playerishoster and gamestarted ) then
+                         local player, total = strsplit( "/", temp1 );
+                         total = tonumber( total );
+
+                         if ( player and player ~= "" and total ) then
+                              finalResults[ #finalResults + 1 ] = {
+                                   player = player,
+                                   total = total
+                              };
                          end
                     end
                end
@@ -272,6 +284,23 @@ function TavernFive:Addonmsg_cmd( temp1, sender )
           if ( self.ResetDiceUI ) then self:ResetDiceUI(); end
      elseif ( temp1 == "gameover" and sender == yHost ) then
           gamestarted = false;
+          TavernFive_coreRollBtn:Disable();
+
+          if ( #finalResults > 0 ) then
+               table.sort( finalResults, function( a, b )
+                    return a.total > b.total;
+               end );
+
+               local winners = {};
+
+               for _, result in ipairs( finalResults ) do
+                    if ( result.total == finalResults[ 1 ].total ) then
+                         winners[ #winners + 1 ] = result.player;
+                    end
+               end
+
+               self:ShowGameResults( finalResults, winners );
+          end
      elseif ( temp1 == "hostclosed" and sender == yHost ) then
           self:Print( "info", L[ "TAVERNFIVE_GAME_CLOSED" ] );
           self:ResetSessionState();
@@ -332,11 +361,12 @@ function TavernFive:Cmd( rawMsg )
           self:Comm( "TavernFive", "cmd#inviteaccept", "WHISPER", targetHost );
           if ( self.UpdateConnectionUI ) then self:UpdateConnectionUI(); end
           C_Timer.After( 8, function()
-                                 if ( joinPending and yHost == targetHost and not playerishoster ) then
-                                      TavernFive:Print( "info", "No response from " .. targetHost .. "." );
-                                      TavernFive:ResetSessionState();
-                                 end
-                            end );
+                    if ( joinPending and yHost == targetHost and not playerishoster ) then
+                         TavernFive:Print( "info", "No response from " .. targetHost .. "." );
+                         TavernFive:ResetSessionState();
+                    end
+               end
+          );
      elseif ( cmd == "new" and yHost == nil ) then
           self:HostGame();
      elseif ( cmd == "solo" and yHost == nil ) then
@@ -375,8 +405,20 @@ function TavernFive:Cmd( rawMsg )
                self:Comm( "tfinvite", "invite", "WHISPER", target );
                self:Print( "info", L[ "TAVERNFIVE_INVITESEND" ] );
           end
+     elseif ( cmd == "scoretest" ) then
+          TavernFive:TestGameResults();
+     elseif ( cmd == "gametest" ) then
+          local c = TavernFive.Comm;
+          TavernFive.Comm = function() end;
+          local ok, err = pcall( TavernFive.TestGameFinished, TavernFive );
+          TavernFive.Comm = c;
+
+          if ( not ok ) then
+               geterrorhandler()( err );
+          end
      end
 end
+
 function TavernFive:ToggleHoldDie( sender, idx )
      if ( not gamestarted or ( rollnumber[ sender ] or 0 ) < 1 ) then
           if ( sender == UnitName( "player" ) ) then
@@ -532,6 +574,7 @@ function TavernFive:NewRound()
      end
 end
 function TavernFive:Started()
+     finalResults = {};
      for i = 1, playerlist[ 0 ] do
           takeallowed[ playerlist[ i ] ] = false;
           score[ playerlist[ i ] ] = {};
@@ -735,6 +778,7 @@ function TavernFive:Game_Finished()
           self:Print( "info", message );
           for j = 2, playerlist[ 0 ] do
                self:Comm( "TavernFive", "dcf#" .. message, "WHISPER", playerlist[ j ] );
+               self:Comm( "TavernFive", "result#" .. result.player .. "/" .. result.total, "WHISPER", playerlist[ j ] );
           end
      end
      local message = "Finished! Winner(s): " .. table.concat( winners, ", " );
@@ -746,6 +790,11 @@ function TavernFive:Game_Finished()
      gamestarted = false;
      if ( TavernFive_coreStatus ) then TavernFive_coreStatus:SetText( message ); end
      if ( TavernFive_coreRollBtn ) then TavernFive_coreRollBtn:Disable(); end
+
+     -- change to winner display
+     if ( not isSoloGame ) then
+          self:ShowGameResults( results, winners );
+     end
 end
 
 function TavernFive:Print( action, msg )
@@ -761,6 +810,7 @@ function TavernFive:ResetSessionState()
      gamestarted = false;
      isSoloGame = false;
      joinPending = false;
+     finalResults = {};
      takeallowed = {};
      rollallowed = {};
      rollnumber = {};
@@ -788,4 +838,36 @@ function TavernFive:Game_Exit()
           self:Comm( "TavernFive", "cmd#guestleft", "WHISPER", yHost );
      end
      self:ResetSessionState();
+end
+
+function TavernFive:TestGameFinished()
+     if ( gamestarted or playerishoster or yHost ) then return; end
+
+     playerishoster = true;
+     isSoloGame = false;
+     yHost = UnitName( "player" );
+
+     playerlist = {
+          [ 0 ] = 4,
+          [ 1 ] = yHost,
+          [ 2 ] = "Player Two",
+          [ 3 ] = "Player Three",
+          [ 4 ] = "Player Four"
+     };
+
+     self:Started();
+
+     for i = 1, playerlist[ 0 ] do
+          for k = 1, 13 do
+               score[ playerlist[ i ] ][ k ] = math.random( 5, 25 );
+          end
+
+          score[ playerlist[ i ] ][ 14 ] = 0;
+          score[ playerlist[ i ] ][ 15 ] = 0;
+     end
+
+     rounds = 13;
+
+     self:UpdateGameStatus();
+     self:Game_Finished();
 end

@@ -34,7 +34,7 @@
      </Button>
 
      <Button name="TavernFiveRowTemplate" virtual="true">
-          <Size x="278" y="20"/>
+          <Size x="350" y="20"/>
           <Layers>
                <Layer level="BACKGROUND">
                     <Texture name="$parentStripe" setAllPoints="true">
@@ -62,7 +62,7 @@
      </Button>
 
      <Frame name="TavernFiveSummaryTemplate" virtual="true">
-          <Size x="278" y="20"/>
+          <Size x="350" y="20"/>
           <Layers>
                <Layer level="BACKGROUND">
                     <Texture name="$parentBg" setAllPoints="true">
@@ -89,7 +89,7 @@
      </Frame>
 
      <Frame name="TavernFive_core" parent="UIParent" inherits="PortraitFrameTemplate" movable="true" enableMouse="true" hidden="true">
-          <Size x="306" y="568"/>
+          <Size x="366" y="592"/>
           <Anchors><Anchor point="CENTER"/></Anchors>
           <Layers>
                <Layer level="ARTWORK">
@@ -114,7 +114,7 @@
                </Button>
 
                <Button name="TavernFiveDice1" inherits="TavernFiveDiceTemplate" id="1">
-                    <Anchors><Anchor point="TOPLEFT" x="28" y="-86"/></Anchors>
+                    <Anchors><Anchor point="TOPLEFT" x="57" y="-86"/></Anchors>
                </Button>
                <Button name="TavernFiveDice2" inherits="TavernFiveDiceTemplate" id="2">
                     <Anchors><Anchor point="LEFT" relativeTo="TavernFiveDice1" relativePoint="RIGHT" x="8" y="0"/></Anchors>
@@ -130,8 +130,67 @@
                </Button>
 
                <Frame name="TavernFiveScoreContainer" inherits="InsetFrameTemplate">
-                    <Size x="286" y="406"/>
-                    <Anchors><Anchor point="BOTTOM" x="0" y="10"/></Anchors>
+                    <Size x="358" y="406"/>
+                    <Anchors><Anchor point="BOTTOM" x="0" y="34"/></Anchors>
+               </Frame>
+
+               <Frame name="TavernFiveResultsContainer" inherits="InsetFrameTemplate" hidden="true">
+                    <Anchors>
+                         <Anchor point="TOPLEFT" relativeTo="TavernFiveScoreContainer" relativePoint="TOPLEFT"/>
+                         <Anchor point="BOTTOMRIGHT" relativeTo="TavernFiveScoreContainer" relativePoint="BOTTOMRIGHT"/>
+                    </Anchors>
+                    <Layers>
+                         <Layer level="ARTWORK">
+                              <FontString name="$parentTitle" inherits="GameFontNormalLarge">
+                                   <Anchors>
+                                        <Anchor point="TOP" y="-20"/>
+                                   </Anchors>
+                              </FontString>
+                              <FontString name="$parentPlayers" inherits="GameFontHighlight" justifyH="LEFT" justifyV="TOP">
+                                   <Size x="240" y="120"/>
+                                   <Anchors>
+                                        <Anchor point="TOPLEFT" x="20" y="-60"/>
+                                   </Anchors>
+                              </FontString>
+                              <FontString name="$parentTotals" inherits="GameFontHighlight" justifyH="RIGHT" justifyV="TOP">
+                                   <Size x="70" y="120"/>
+                                   <Anchors>
+                                        <Anchor point="TOPRIGHT" x="-20" y="-60"/>
+                                   </Anchors>
+                              </FontString>
+                              <Texture name="$parentDivider">
+                                   <Size y="1"/>
+                                   <Anchors>
+                                        <Anchor point="TOPLEFT" x="20" y="-190"/>
+                                        <Anchor point="TOPRIGHT" x="-20" y="-190"/>
+                                   </Anchors>
+                                   <Color r="0.65" g="0.55" b="0.25" a="0.6"/>
+                              </Texture>
+                              <Texture name="$parentWinnerLogo" file="Interface\AddOns\TavernFive\Textures\Winner_80x80.tga">
+                                   <Size x="128" y="128"/>
+                                   <Anchors>
+                                        <Anchor point="TOP" y="-204"/>
+                                   </Anchors>
+                              </Texture>
+                              <FontString name="$parentWinnerName" inherits="GameFontNormalLarge" justifyH="CENTER">
+                                   <Anchors>
+                                        <Anchor point="TOP" relativeTo="$parentWinnerLogo" relativePoint="BOTTOM" y="-8"/>
+                                   </Anchors>
+                              </FontString>
+                         </Layer>
+                    </Layers>
+               </Frame>
+
+               <Frame name="TavernFiveGameStatusBar" inherits="InsetFrameTemplate">
+                    <Size x="358" y="26"/>
+                    <Anchors><Anchor point="BOTTOM" x="0" y="4"/></Anchors>
+                    <Layers>
+                         <Layer level="ARTWORK">
+                              <FontString name="$parentText" inherits="GameFontNormalSmall" justifyH="CENTER">
+                                   <Anchors><Anchor point="CENTER"/></Anchors>
+                              </FontString>
+                         </Layer>
+                    </Layers>
                </Frame>
           </Frames>
           <Scripts>
@@ -155,37 +214,89 @@
           </Scripts>
      </Frame>
 
-     <Frame name="TavernFiveHelpFrame" parent="UIParent" inherits="BackdropTemplate" movable="true" enableMouse="true" frameStrata="DIALOG" hidden="true">
-          <Size x="310" y="340"/>
-          <Anchors><Anchor point="LEFT" relativeTo="TavernFive_core" relativePoint="RIGHT" x="10" y="0"/></Anchors>
-          <Layers>
-               <Layer level="ARTWORK">
-                    <FontString name="$parentTitle" inherits="GameFontNormalLarge" text="Tavern Five Rules">
-                         <Anchors><Anchor point="TOP" y="-14"/></Anchors>
-                    </FontString>
-                    <FontString name="$parentBody" inherits="GameFontHighlightSmall" justifyH="LEFT" justifyV="TOP">
-                         <Size x="276" y="280"/>
-                         <Anchors><Anchor point="TOPLEFT" x="16" y="-42"/></Anchors>
-                    </FontString>
-               </Layer>
-          </Layers>
+     <Frame name="TavernFiveHelpFrame" parent="UIParent" inherits="PortraitFrameTemplate" movable="true" enableMouse="true" frameStrata="DIALOG" hidden="true">
+          <Size x="380" y="480"/>
+          <Anchors>
+               <Anchor point="LEFT" relativeTo="TavernFive_core" relativePoint="RIGHT" x="10" y="0"/>
+          </Anchors>
           <Frames>
-               <Button name="$parentCloseBtn" inherits="UIPanelCloseButton">
-                    <Anchors><Anchor point="TOPRIGHT" x="-2" y="-2"/></Anchors>
+               <Frame name="$parentInset" inherits="InsetFrameTemplate">
+                    <Anchors>
+                         <Anchor point="TOPLEFT" x="12" y="-64"/>
+                         <Anchor point="BOTTOMRIGHT" x="-12" y="12"/>
+                    </Anchors>
+                    <Frames>
+                         <Frame name="TavernFiveHelpFrameRulesContent" setAllPoints="true">
+                              <Layers>
+                                   <Layer level="ARTWORK">
+                                        <FontString name="TavernFiveHelpFrameBody" inherits="GameFontHighlight" justifyH="LEFT" justifyV="TOP">
+                                             <Anchors>
+                                                  <Anchor point="TOPLEFT" x="12" y="-12"/>
+                                                  <Anchor point="BOTTOMRIGHT" x="-12" y="12"/>
+                                             </Anchors>
+                                        </FontString>
+                                   </Layer>
+                              </Layers>
+                         </Frame>
+                         <Frame name="TavernFiveHelpFrameAboutContent" setAllPoints="true" hidden="true">
+                              <Layers>
+                                   <Layer level="ARTWORK">
+                                        <Texture name="$parentLogo" file="Interface\AddOns\TavernFive\Textures\about_80x80.tga">
+                                             <Size x="128" y="128"/>
+                                             <Anchors>
+                                                  <Anchor point="TOP" y="-12"/>
+                                             </Anchors>
+                                        </Texture>
+                                        <FontString name="$parentVersion" inherits="GameFontHighlightSmall">
+                                             <Anchors>
+                                                  <Anchor point="TOP" relativeTo="$parentLogo" relativePoint="BOTTOM" y="-6"/>
+                                             </Anchors>
+                                        </FontString>
+                                        <FontString name="$parentAuthor" inherits="GameFontHighlight">
+                                             <Anchors>
+                                                  <Anchor point="TOP" relativeTo="$parentVersion" relativePoint="BOTTOM" y="-8"/>
+                                             </Anchors>
+                                        </FontString>
+                                        <Texture name="$parentDivider">
+                                             <Size y="1"/>
+                                             <Anchors>
+                                                  <Anchor point="TOPLEFT" relativeTo="$parentAuthor" relativePoint="BOTTOM" x="-156" y="-12"/>
+                                                  <Anchor point="TOPRIGHT" relativeTo="$parentAuthor" relativePoint="BOTTOM" x="156" y="-12"/>
+                                             </Anchors>
+                                             <Color r="0.65" g="0.55" b="0.25" a="0.6"/>
+                                        </Texture>
+                                        <FontString name="$parentDetails" inherits="GameFontHighlightSmall" justifyH="LEFT" justifyV="TOP">
+                                             <Anchors>
+                                                  <Anchor point="TOPLEFT" relativeTo="$parentDivider" relativePoint="BOTTOMLEFT" x="0" y="-12"/>
+                                                  <Anchor point="BOTTOMRIGHT" x="-12" y="12"/>
+                                             </Anchors>
+                                        </FontString>
+                                   </Layer>
+                              </Layers>
+                         </Frame>
+                    </Frames>
+               </Frame>
+               <Button name="$parentAboutBtn" inherits="PanelTopTabButtonTemplate" text="About" id="2">
+                    <Size x="80" y="24"/>
+                    <Anchors>
+                         <Anchor point="TOPRIGHT" x="-16" y="-40"/>
+                    </Anchors>
+               </Button>
+               <Button name="$parentRulesBtn" inherits="PanelTopTabButtonTemplate" text="Game Rules" id="1">
+                    <Size x="110" y="24"/>
+                    <Anchors>
+                         <Anchor point="RIGHT" relativeTo="$parentAboutBtn" relativePoint="LEFT" x="-2" y="0"/>
+                    </Anchors>
                </Button>
           </Frames>
           <Scripts>
                <OnLoad>
                     self:RegisterForDrag( "LeftButton" );
-                    self:SetBackdrop( {
-                         bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-                         edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-                         tile = true, tileSize = 16, edgeSize = 16,
-                         insets = { left = 4, right = 4, top = 4, bottom = 4 }
-                    } );
+                    self:SetClampedToScreen( true );
                </OnLoad>
                <OnDragStart>self:StartMoving();</OnDragStart>
                <OnDragStop>self:StopMovingOrSizing();</OnDragStop>
           </Scripts>
      </Frame>
+
 </Ui>
